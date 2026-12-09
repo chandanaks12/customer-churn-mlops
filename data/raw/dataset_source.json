@@ -1,0 +1,9 @@
+{
+  "source_type": "IBM Telco Customer Churn (Public Dataset)",
+  "is_synthetic": false,
+  "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "file_path": "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "downloaded_at": "2026-12-09T10:14:35.180874+00:00",
+  "rows": 7043,
+  "columns": 21
+}

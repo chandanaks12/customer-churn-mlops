@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# MLflow local store
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Artifacts & logs (keep directory structure via .gitkeep)
+artifacts/models/*.joblib
+!artifacts/models/model_v1_xgboost.joblib
+!artifacts/models/model_v2_random_forest.joblib
+!artifacts/models/preprocessor_v1.joblib
+!artifacts/models/preprocessor_v2.joblib
+artifacts/reports/*.png
+artifacts/reports/*.json
+artifacts/reports/*.txt
+artifacts/reports/*.csv
+data/processed/*.csv
+data/reference/*.csv
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
