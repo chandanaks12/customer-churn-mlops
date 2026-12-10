@@ -53,32 +53,155 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Custom dark-theme polish
+# Custom dashboard theme
 st.markdown(
     """
     <style>
+    [data-testid="stAppViewContainer"] {
+        background: #F3F6FA;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(243, 246, 250, 0.88);
+    }
+    .block-container {
+        max-width: 1440px;
+        padding-top: 1.6rem;
+        padding-bottom: 3rem;
+    }
+    [data-testid="stSidebar"] {
+        background: #FFFFFF;
+        border-right: 1px solid #E2E8F0;
+    }
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 1.6rem;
+    }
+    [data-testid="stSidebar"] h1 {
+        color: #132238;
+        font-size: 1.1rem;
+        letter-spacing: -0.035em;
+    }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #64748B;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] {
+        gap: 0.2rem;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.7rem;
+        transition: background-color 120ms ease, color 120ms ease;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
+        background: #F1F5F9;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: #E8F5F3;
+        color: #0F766E;
+        font-weight: 600;
+    }
     .main-header {
-        background: linear-gradient(90deg, #1E1B4B 0%, #0F172A 100%);
-        padding: 1.25rem 1.5rem;
-        border-radius: 12px;
-        border: 1px solid #312E81;
-        margin-bottom: 1.25rem;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(118deg, #10243A 0%, #124B55 62%, #0F766E 100%);
+        padding: 1.9rem 2rem;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        margin-bottom: 1.5rem;
+        box-shadow: 0 12px 30px rgba(15, 35, 54, 0.12);
+    }
+    .main-header::after {
+        content: "";
+        position: absolute;
+        width: 15rem;
+        height: 15rem;
+        right: -3rem;
+        top: -8rem;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+        box-shadow: 0 0 0 2rem rgba(255, 255, 255, 0.035),
+                    0 0 0 4rem rgba(255, 255, 255, 0.025);
+        pointer-events: none;
+    }
+    .hero-eyebrow {
+        display: block;
+        margin-bottom: 0.55rem;
+        color: #99F6E4;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
     }
     .main-header h1 {
         margin: 0;
-        font-size: 1.65rem;
+        font-size: clamp(1.55rem, 3vw, 2.1rem);
+        letter-spacing: -0.04em;
         color: #F8FAFC;
     }
     .main-header p {
-        margin: 0.35rem 0 0 0;
-        color: #CBD5E1;
-        font-size: 0.95rem;
+        max-width: 58rem;
+        margin: 0.55rem 0 0;
+        color: #D7E8E9;
+        font-size: 0.94rem;
+        line-height: 1.55;
     }
     div[data-testid="stMetric"] {
-        background-color: #111827;
-        border: 1px solid #1F2937;
-        padding: 0.9rem 1rem;
-        border-radius: 10px;
+        min-height: 6.3rem;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        padding: 1rem 1.1rem;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(15, 35, 54, 0.045);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #64748B;
+        font-size: 0.83rem;
+        font-weight: 600;
+    }
+    [data-testid="stMetricValue"] {
+        color: #10243A;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+    }
+    div[data-testid="stPlotlyChart"] {
+        padding: 0.3rem;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        background: #FFFFFF;
+        box-shadow: 0 4px 14px rgba(15, 35, 54, 0.035);
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    div[data-testid="stButton"] > button {
+        border-radius: 9px;
+        font-weight: 600;
+        transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    div[data-testid="stButton"] > button[kind="primary"] {
+        background: #0F766E;
+        border-color: #0F766E;
+        color: #FFFFFF;
+    }
+    div[data-testid="stButton"] > button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 12px rgba(15, 118, 110, 0.16);
+    }
+    [data-testid="stTabs"] button {
+        font-weight: 600;
+    }
+    hr {
+        border-color: #E2E8F0;
+    }
+    @media (max-width: 700px) {
+        .block-container {
+            padding: 1rem 1rem 2rem;
+        }
+        .main-header {
+            padding: 1.4rem 1.3rem;
+            border-radius: 14px;
+        }
     }
     .status-pill {
         display: inline-block;
@@ -134,7 +257,7 @@ SECTIONS = [
 
 with st.sidebar:
     st.title("Customer Churn MLOps")
-    st.caption("End-to-End Lifecycle Dashboard")
+    st.caption("RETENTION INTELLIGENCE")
     page = st.radio("Navigation", SECTIONS, index=0)
 
     st.divider()
@@ -158,8 +281,9 @@ with st.sidebar:
 st.markdown(
     """
     <div class="main-header">
-        <h1>End-to-End MLOps Lifecycle for Customer Churn Prediction</h1>
-        <p>Data Ingestion • Automated Validation • Leakage-Free Preprocessing • Training & MLflow • Registry • Prediction • Drift Monitoring • Safe Retraining</p>
+        <span class="hero-eyebrow">CUSTOMER RETENTION INTELLIGENCE</span>
+        <h1>Customer Churn MLOps Studio</h1>
+        <p>From trusted customer data to monitored predictions — explore, train, evaluate, and manage the full churn-model lifecycle.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -191,10 +315,12 @@ if page == "Dashboard Overview":
 
     active_ver = active_entry["version"] if active_entry else "None"
 
-    c1, c2, c3, c4, c5, c6 = st.columns(6)
+    st.caption("PORTFOLIO SNAPSHOT")
+    c1, c2, c3 = st.columns(3)
     c1.metric("Total Customers", f"{total_customers:,}")
     c2.metric("Churned Customers", f"{churned_customers:,}")
     c3.metric("Churn Rate", f"{churn_pct:.2f}%")
+    c4, c5, c6 = st.columns(3)
     c4.metric("Best Model", best_model_name)
     c5.metric("Best F1-Score", f"{best_f1:.4f}" if best_f1 else "N/A")
     c6.metric("Active Version", active_ver)
@@ -214,7 +340,7 @@ if page == "Dashboard Overview":
                 title="Churn Distribution",
                 color="Churn",
                 color_discrete_map={"No": "#10B981", "Yes": "#EF4444"},
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_churn, use_container_width=True)
 
@@ -229,7 +355,7 @@ if page == "Dashboard Overview":
                 barmode="group",
                 title="Contract Distribution by Churn",
                 color_discrete_map={"No": "#10B981", "Yes": "#EF4444"},
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_contract, use_container_width=True)
 
@@ -245,7 +371,7 @@ if page == "Dashboard Overview":
                 barmode="overlay",
                 title="Monthly Charges Distribution",
                 color_discrete_map={"No": "#3B82F6", "Yes": "#F97316"},
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_mc, use_container_width=True)
 
@@ -259,7 +385,7 @@ if page == "Dashboard Overview":
                 barmode="overlay",
                 title="Customer Tenure Distribution (Months)",
                 color_discrete_map={"No": "#22C55E", "Yes": "#EC4899"},
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_ten, use_container_width=True)
 
@@ -279,7 +405,7 @@ if page == "Dashboard Overview":
             color="Model",
             barmode="group",
             title="Trained Model Metrics Comparison",
-            template="plotly_dark",
+            template="plotly_white",
             range_y=[0, 1.05],
         )
         st.plotly_chart(fig_comp, use_container_width=True)
@@ -540,7 +666,7 @@ elif page == "Model Evaluation":
                 y=["Actual No Churn", "Actual Churn"],
                 color_continuous_scale="Blues",
                 title=f"Confusion Matrix — {selected_model}",
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_cm, use_container_width=True)
 
@@ -570,7 +696,7 @@ elif page == "Model Evaluation":
                 title="ROC Curve Comparison",
                 xaxis_title="False Positive Rate",
                 yaxis_title="True Positive Rate",
-                template="plotly_dark",
+                template="plotly_white",
             )
             st.plotly_chart(fig_roc, use_container_width=True)
 
@@ -814,7 +940,7 @@ elif page == "Model Monitoring":
                     }
                 )
                 st.plotly_chart(
-                    px.pie(p_df, names="Prediction", values="Count", title="Prediction Distribution", template="plotly_dark"),
+                    px.pie(p_df, names="Prediction", values="Count", title="Prediction Distribution", template="plotly_white"),
                     use_container_width=True,
                 )
             with c2:
@@ -826,7 +952,7 @@ elif page == "Model Monitoring":
                         }
                     )
                     st.plotly_chart(
-                        px.bar(r_df, x="Risk Tier", y="Count", title="Risk Tier Distribution", template="plotly_dark"),
+                        px.bar(r_df, x="Risk Tier", y="Count", title="Risk Tier Distribution", template="plotly_white"),
                         use_container_width=True,
                     )
 
